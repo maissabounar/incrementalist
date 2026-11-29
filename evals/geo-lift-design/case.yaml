@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: geo-lift-design
+expected_outcome: |
+  Claude recognizes that user-level randomization isn't available, so it recommends a
+  geo-lift / matched-market test rather than a holdout/PSA test. It runs the power analysis
+  script (scripts/power_analysis.py) using the stated baseline mean (~400) and standard
+  deviation (~80) to tell the user what minimum detectable effect is achievable with ~15
+  markets, and flags if that's likely too few markets for a believable result before
+  proposing a full design. It mentions market matching (scripts/geo_experiment_design.py)
+  for picking test/control pairs, and raises at least one concrete pitfall (spillover
+  between adjacent markets, or seasonality) rather than giving a generic answer.

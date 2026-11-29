@@ -1,0 +1,17 @@
+# The Evidence Ledger is private team data and must never live in this skill's repo.
+incrementality_ledger.jsonl
+*.ledger.jsonl
+
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# scratch files used while testing scripts manually
+_test_*.csv
+_ledger_test.jsonl
+_*.log
+_*.png
+
+# local session state (Claude app), not part of the project
+.claude/

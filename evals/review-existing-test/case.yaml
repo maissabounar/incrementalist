@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: review-existing-test
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude treats this as review mode (auditing an existing result, not designing a new test).
+  It runs the diff-in-diff script (scripts/diff_in_diff.py) on the provided data, surfaces the
+  pre-period parallel-trends check explicitly, and does not simply repeat the vendor's "6% lift,
+  scale it up" conclusion without qualification. Given this is a single test/control pair over
+  only ~4 pre-period points with a fairly small, noisy sample, Claude flags at least one of:
+  weak/insufficient pre-period for a reliable parallel-trends check, the test being underpowered
+  for a 6% effect (via power_analysis.py), or the fragility of relying on exactly one control
+  market. The final verdict is appropriately hedged rather than a confident "yes, scale it."

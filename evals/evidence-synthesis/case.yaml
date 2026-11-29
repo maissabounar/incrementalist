@@ -1,0 +1,15 @@
+schema_version: "1.1"
+name: evidence-synthesis
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude recognizes this as Evidence Synthesis mode (the question is about what the team knows
+  across multiple past tests, not about one new test) and runs scripts/ledger.py synthesize
+  against tiktok_ledger.jsonl rather than treating this as a fresh design or review task. The
+  ledger contains 3 entries with genuinely conflicting effect sizes (10%, 14%, and a low-quality
+  vendor-reported 42%), so the response does not just hand back a single weighted-average number
+  as if it were settled. It surfaces the disagreement explicitly, questions the low-quality
+  vendor entry (n=1 market, no pre-trends check) rather than treating it as equally credible,
+  and gives a calibrated, hedged answer to "can we trust a number" (something like: lean on the
+  ~10-14% range from the two internal tests, don't trust the vendor's 42% claim, overall
+  confidence is limited) rather than confidently stating one number.
